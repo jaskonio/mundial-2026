@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>World Cup 2024 - Knockout Bracket</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&amp;family=Plus+Jakarta+Sans:wght@400;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#3a3000",
+                        "tertiary-fixed": "#ffdad8",
+                        "primary-container": "#004d2c",
+                        "on-tertiary-container": "#ff8f8d",
+                        "surface-container-highest": "#323536",
+                        "on-primary": "#00391f",
+                        "on-secondary-container": "#725f00",
+                        "inverse-surface": "#e1e3e4",
+                        "error": "#ffb4ab",
+                        "primary-fixed-dim": "#92d5a9",
+                        "secondary": "#fff9ef",
+                        "secondary-fixed-dim": "#e9c400",
+                        "background": "#111415",
+                        "on-background": "#e1e3e4",
+                        "tertiary-fixed-dim": "#ffb3b1",
+                        "on-primary-fixed-variant": "#085230",
+                        "tertiary-container": "#8a001a",
+                        "on-error": "#690005",
+                        "tertiary": "#ffb3b1",
+                        "on-tertiary-fixed-variant": "#92001c",
+                        "on-secondary-fixed": "#221b00",
+                        "on-surface": "#e1e3e4",
+                        "surface": "#111415",
+                        "outline-variant": "#404942",
+                        "secondary-container": "#ffdb3c",
+                        "primary": "#92d5a9",
+                        "inverse-on-surface": "#2e3132",
+                        "on-tertiary": "#680011",
+                        "on-secondary-fixed-variant": "#544600",
+                        "primary-fixed": "#aef2c4",
+                        "surface-dim": "#111415",
+                        "surface-tint": "#92d5a9",
+                        "surface-variant": "#323536",
+                        "inverse-primary": "#296a46",
+                        "on-primary-container": "#7bbd93",
+                        "surface-container-low": "#191c1d",
+                        "on-error-container": "#ffdad6",
+                        "surface-bright": "#373a3b",
+                        "on-tertiary-fixed": "#410007",
+                        "surface-container-lowest": "#0c0f10",
+                        "secondary-fixed": "#ffe16d",
+                        "surface-container": "#1d2021",
+                        "on-primary-fixed": "#002110",
+                        "on-surface-variant": "#bfc9bf",
+                        "outline": "#8a938a",
+                        "surface-container-high": "#282a2b",
+                        "error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "40px",
+                        "gutter": "12px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "container-margin": "16px",
+                        "unit": "4px",
+                        "lg": "24px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Montserrat"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "label-bold": ["Plus Jakarta Sans"],
+                        "headline-md": ["Montserrat"],
+                        "headline-xl": ["Montserrat"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Montserrat"],
+                        "stats-mono": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-bold": ["14px", { "lineHeight": "20px", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "900" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "34px", "fontWeight": "800" }],
+                        "stats-mono": ["14px", { "lineHeight": "16px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-image: radial-gradient(circle at top right, rgba(0, 77, 44, 0.15) 0%, transparent 50%),
+                              radial-gradient(circle at bottom left, rgba(255, 219, 60, 0.05) 0%, transparent 50%);
+            background-color: theme('colors.background');
+            background-attachment: fixed;
+        }
+        
+        /* Custom scrollbar for horizontal scroll */
+        .bracket-scroll::-webkit-scrollbar {
+            height: 6px;
+        }
+        .bracket-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+        }
+        .bracket-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+        }
+        .bracket-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Bracket connection lines */
+        .bracket-line-h {
+            position: absolute;
+            height: 2px;
+            background: theme('colors.outline-variant');
+            opacity: 0.5;
+            z-index: 0;
+        }
+        .bracket-line-v {
+            position: absolute;
+            width: 2px;
+            background: theme('colors.outline-variant');
+            opacity: 0.5;
+            z-index: 0;
+        }
+        
+        .winner-line {
+            background: theme('colors.secondary-container');
+            opacity: 0.8;
+            box-shadow: 0 0 8px theme('colors.secondary-container');
+        }
+
+        /* Glassmorphism effects */
+        .pitch-glass {
+            background: rgba(17, 20, 21, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        
+        /* Subtle glow for active match */
+        .live-glow {
+            box-shadow: 0 0 15px rgba(224, 30, 55, 0.3);
+            border-color: rgba(224, 30, 55, 0.5);
+        }
+        
+        .team-flag {
+            width: 24px;
+            height: 16px;
+            border-radius: 2px;
+            object-fit: cover;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-background font-body-md min-h-screen pb-24 pt-20 overflow-x-hidden selection:bg-primary/30">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-background/80 dark:bg-background/80 backdrop-blur-md border-b border-outline-variant/15 flex items-center justify-between px-container-margin h-16 w-full max-w-7xl mx-auto left-0 right-0">
+<div class="flex items-center gap-sm cursor-pointer hover:bg-white/5 transition-colors p-2 rounded-lg active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary dark:text-primary">sports_soccer</span>
+</div>
+<h1 class="font-headline-md text-headline-md font-extrabold tracking-tighter text-primary dark:text-primary absolute left-1/2 -translate-x-1/2">WORLD CUP 2024</h1>
+<div class="flex items-center gap-sm cursor-pointer hover:bg-white/5 transition-colors p-2 rounded-full active:scale-95 transition-transform">
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">person</span>
+</div>
+</div>
+</header>
+<main class="max-w-[100vw] mx-auto pt-4 relative">
+<!-- Header Section -->
+<div class="px-container-margin md:px-lg mb-8 max-w-7xl mx-auto">
+<div class="flex items-end justify-between border-b border-outline-variant/20 pb-4">
+<div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background mb-2">Knockout Stage</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">The road to glory. Final 16 teams.</p>
+</div>
+<div class="hidden md:flex gap-4">
+<button class="pitch-glass px-4 py-2 rounded-full font-label-bold text-label-bold text-on-surface flex items-center gap-2 hover:bg-surface-bright transition-colors border border-primary/30 text-primary">
+<span class="material-symbols-outlined text-sm">zoom_out_map</span>
+                        View Full Bracket
+                    </button>
+</div>
+</div>
+</div>
+<!-- Scrollable Bracket Container -->
+<div class="bracket-scroll overflow-x-auto overflow-y-hidden w-full relative px-container-margin md:px-lg pb-12 select-none" id="bracketContainer">
+<div class="min-w-[1200px] h-[800px] relative flex justify-between items-center isolate">
+<!-- Stage Columns Background Lines (Aesthetic) -->
+<div class="absolute inset-0 flex justify-between px-16 pointer-events-none -z-10 opacity-20">
+<div class="w-px h-full bg-outline-variant border-r border-dashed border-outline"></div>
+<div class="w-px h-full bg-outline-variant border-r border-dashed border-outline"></div>
+<div class="w-px h-full bg-outline-variant border-r border-dashed border-outline"></div>
+<div class="w-px h-full bg-outline-variant border-r border-dashed border-outline"></div>
+<div class="w-px h-full bg-outline-variant border-r border-dashed border-outline"></div>
+</div>
+<!-- Stage Headers -->
+<div class="absolute top-0 left-0 w-full flex justify-between px-8 z-10 pointer-events-none">
+<div class="w-[200px] text-center font-headline-md text-label-bold text-on-surface-variant tracking-wider uppercase bg-background py-2">Octavos</div>
+<div class="w-[200px] text-center font-headline-md text-label-bold text-on-surface-variant tracking-wider uppercase bg-background py-2">Cuartos</div>
+<div class="w-[200px] text-center font-headline-md text-label-bold text-secondary-container tracking-wider uppercase bg-background py-2 shadow-[0_0_15px_rgba(255,219,60,0.1)] rounded-full border border-secondary-container/20">Final</div>
+<div class="w-[200px] text-center font-headline-md text-label-bold text-on-surface-variant tracking-wider uppercase bg-background py-2">Cuartos</div>
+<div class="w-[200px] text-center font-headline-md text-label-bold text-on-surface-variant tracking-wider uppercase bg-background py-2">Octavos</div>
+</div>
+<!-- LEFT SIDE (Octavos & Cuartos) -->
+<div class="flex gap-16 relative w-1/2 h-full py-16">
+<!-- Round of 16 Left -->
+<div class="flex flex-col justify-between w-[220px] h-full relative z-10">
+<!-- Match 1 -->
+<div class="pitch-glass rounded-xl p-3 cursor-pointer hover:bg-surface-bright transition-all group relative">
+<div class="absolute -right-16 top-1/2 w-16 h-px bg-outline-variant z-0 group-hover:bg-primary transition-colors"></div>
+<div class="flex flex-col gap-2 relative z-10">
+<div class="flex justify-between items-center opacity-50">
+<div class="flex items-center gap-2">
+<div class="w-4 h-3 bg-surface-container-high rounded border border-outline-variant/30"></div>
+<span class="font-body-md text-body-md text-on-surface">1A</span>
+</div>
+<span class="font-stats-mono text-stats-mono text-on-surface-variant">-</span>
+</div>
+<div class="w-full h-px bg-outline-variant/20"></div>
+<div class="flex justify-between items-center opacity-50">
+<div class="flex items-center gap-2">
+<div class="w-4 h-3 bg-surface-container-high rounded border border-outline-variant/30"></div>
+<span class="font-body-md text-body-md text-on-surface">2B</span>
+</div>
+<span class="font-stats-mono text-stats-mono text-on-surface-variant">-</span>
+</div>
+</div>
+</div>
+<!-- Match 2 -->
+<div class="pitch-glass rounded-xl p-3 cursor-pointer hover:bg-surface-bright transition-all group relative">
+<div class="absolute -right-16 top-1/2 w-16 h-px bg-outline-variant z-0 group-hover:bg-primary transition-colors"></div>
+<div class="flex flex-col gap-2 relative z-10">
+<div class="flex justify-between items-center opacity-50">
+<div class="flex items-center gap-2">
+<div class="w-4 h-3 bg-surface-container-high rounded border border-outline-variant/30"></div>
+<span class="font-body-md text-body-md text-on-surface">1C</span>
+</div>
+<span class="font-stats-mono text-stats-mono text-on-surface-variant">-</span>
+</div>
+<div class="w-full h-px bg-outline-variant/20"></div>
+<div class="flex justify-between items-center opacity-50">
+<div class="flex items-center gap-2">
+<div class="w-4 h-3 bg-surface-container-high rounded border border-outline-variant/30"></div>
+<span class="font-body-md text-body-md text-on-surface">2D</span>
+</div>
+<span class="font-stats-mono text-stats-mono text-on-surface-variant">-</span>
+</div>
+</div>
+</div>
+<!-- Match 3 -->
+<div class="pitch-glass rounded-xl p-3 cursor-pointer hover:bg-surface-bright transition-all group relative">
+<div class="absolute -right-16 top-1/2 w-16 h-px bg-outline-variant z-0 group-hover:bg-primary transition-colors"></div>
+<div class="flex flex-col gap-2 relative z-10">
+<div class="flex justify-between items-center opacity-50">
+<div class="flex items-center gap-2">
+<div class="w-4 h-3 bg-surface-container-high rounded border border-outline-variant/30"></div>
+<span class="font-body-md text-body-md text-on-surface">1E</span>
+</div>
+<span class="font-stats-mono text-stats-mono text-on-surface-variant">-</span>
+</div>
+<div class="w-full h-px bg-outline-variant/20"></div>
+<div class="flex justify-between items-center opacity-50">
+<div class="flex items-center gap-2">
+<div class="w-4 h-3 bg-surface-container-high rounded border border-outline-variant/30"></div>
+<span class="font-body-md text-body-md text-on-surface">2F</span>
+</div>
+<span class="font-stats-mono text-stats-mono text-on-surface-variant">-</span>
+</div>
+</div>
+</div>
+<!-- Match 4 -->
+<div class="pitch-glass rounded-xl p-3 cursor-pointer hover:bg-surface-bright transition-all group relative">
+<div class="absolute -right-16 top-1/2 w-16 h-px bg-outline-variant z-0 group-hover:bg-primary transition-colors"></div>
+<div class="flex flex-col gap-2 relative z-10">
+<div class="flex justify-between items-center opacity-50">
+<div class="flex items-center gap-2">
+<div class="w-4 h-3 bg-surface-container-high rounded border border-outline-variant/30"></div>
+<span class="font-body-md text-body-md text-on-surface">1G</span>
+</div>
+<span class="font-stats-mono text-stats-mono text-on-surface-variant">-</span>
+</div>
+<div class="w-full h-px bg-outline-variant/20"></div>
+<div class="flex justify-between items-center opacity-50">
+<div class="flex items-center gap-2">
+<div class="w-4 h-3 bg-surface-container-high rounded border border-outline-variant/30"></div>
+<span class="font-body-md text-body-md text-on-surface">2H</span>
+</div>
+<span class="font-stats-mono text-stats-mono text-on-surface-variant">-</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quarter Finals Left -->
+<div class="flex flex-col justify-around w-[220px] h-full relative z-10 py-16">
+<!-- Connecting vertical lines -->
+<div class="absolute -left-16 top-[12.5%] h-[25%] w-px bg-outline-variant z-0"></div>
+<div class="absolute -left-16 bottom-[12.5%] h-[25%] w-px bg-outline-variant z-0"></div>
+<!-- QF 1 -->
+<div class="pitch-glass rounded-xl p-3 cursor-pointer hover:bg-surface-bright transition-all group relative border-dashed border-outline-variant/50">
+<div class="absolute -left-16 top-1/2 w-16 h-px bg-outline-variant z-0"></div>
+<div class="absolute -right-16 top-1/2 w-16 h-px bg-outline-variant z-0"></div>
+<div class="flex flex-col gap-2 relative z-10 items-center justify-center h-12">
+<span class="font-label-bold text-label-bold text-on-surface-variant opacity-50">TBD</span>
+</div>
+</div>
+<!-- QF 2 -->
+<div class="pitch-glass rounded-xl p-3 cursor-pointer hover:bg-surface-bright transition-all group relative border-dashed border-outline-variant/50">
+<div class="absolute -left-16 top-1/2 w-16 h-px bg-outline-variant z-0"></div>
+<div class="absolute -right-16 top-1/2 w-16 h-px bg-outline-variant z-0"></div>
+<div class="flex flex-col gap-2 relative z-10 items-center justify-center h-12">
+<span class="font-label-bold text-label-bold text-on-surface-variant opacity-50">TBD</span>
+</div>
+</div>
+</div>
+</div>
+<!-- CENTER (Semifinals & Final) -->
+<div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-full flex flex-col justify-center items-center gap-16 z-20">
+<!-- Semifinal lines from QF -->
+<div class="absolute left-0 top-[25%] h-[50%] w-px bg-outline-variant z-0"></div>
+<div class="absolute right-0 top-[25%] h-[50%] w-px bg-outline-variant z-0"></div>
+<!-- Semi Final Left -->
+<div class="absolute left-4 top-[25%] -translate-y-1/2 w-[180px]">
+<div class="pitch-glass rounded-xl p-3 cursor-pointer hover:bg-surface-bright transition-all group relative border-dashed border-outline-variant/50">
+<div class="absolute -left-4 top-1/2 w-4 h-px bg-outline-variant z-0"></div>
+<div class="absolute -right-12 top-1/2 w-12 h-px bg-outline-variant z-0"></div>
+<div class="flex flex-col gap-2 relative z-10 items-center justify-center h-12">
+<span class="font-label-bold text-label-bold text-on-surface-variant opacity-50">TBD</span>
+</div>
+</div>
+</div>
+<!-- Semi Final Right -->
+<div class="absolute right-4 top-[25%] -translate-y-1/2 w-[180px]">
+<div class="pitch-glass rounded-xl p-3 cursor-pointer hover:bg-surface-bright transition-all group relative border-dashed border-outline-variant/50">
+<div class="absolute -right-4 top-1/2 w-4 h-px bg-outline-variant z-0"></div>
+<div class="absolute -left-12 top-1/2 w-12 h-px bg-outline-variant z-0"></div>
+<div class="flex flex-col gap-2 relative z-10 items-center justify-center h-12">
+<span class="font-label-bold text-label-bold text-on-surface-variant opacity-50">TBD</span>
+</div>
+</div>
+</div>
+<!-- Semi Final Left 2 -->
+<div class="absolute left-4 bottom-[25%] translate-y-1/2 w-[180px]">
+<div class="pitch-glass rounded-xl p-3 cursor-pointer hover:bg-surface-bright transition-all group relative border-dashed border-outline-variant/50">
+<div class="absolute -left-4 top-1/2 w-4 h-px bg-outline-variant z-0"></div>
+<div class="absolute -right-12 top-1/2 w-12 h-px bg-outline-variant z-0"></div>
+<div class="flex flex-col gap-2 relative z-10 items-center justify-center h-12">
+<span class="font-label-bold text-label-bold text-on-surface-variant opacity-50">TBD</span>
+</div>
+</div>
+</div>
+<!-- Semi Final Right 2 -->
+<div class="absolute right-4 bottom-[25%] translate-y-1/2 w-[180px]">
+<div class="pitch-glass rounded-xl p-3 cursor-pointer hover:bg-surface-bright transition-all group relative border-dashed border-outline-variant/50">
+<div class="absolute -right-4 top-1/2 w-4 h-px bg-outline-variant z-0"></div>
+<div class="absolute -left-12 top-1/2 w-12 h-px bg-outline-variant z-0"></div>
+<div class="flex flex-col gap-2 relative z-10 items-center justify-center h-12">
+<span class="font-label-bold text-label-bold text-on-surface-variant opacity-50">TBD</span>
+</div>
+</div>
+</div>
+<!-- FINAL MATCH (Center Piece) -->
+<div class="pitch-glass w-[260px] rounded-xl p-4 border border-secondary-container/50 shadow-[0_0_30px_rgba(255,219,60,0.15)] relative z-30 bg-surface-container/90">
+<div class="absolute -left-20 top-1/2 w-20 h-px bg-outline-variant z-0"></div>
+<div class="absolute -right-20 top-1/2 w-20 h-px bg-outline-variant z-0"></div>
+<div class="text-center mb-3">
+<span class="inline-block bg-secondary-container/20 text-secondary-container px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border border-secondary-container/30">World Cup Final</span>
+</div>
+<div class="flex flex-col gap-3 relative z-10">
+<div class="flex justify-between items-center opacity-30">
+<div class="flex items-center gap-3">
+<div class="w-6 h-4 bg-surface-container-high rounded border border-outline-variant/30"></div>
+<span class="font-body-lg text-body-lg text-on-surface font-bold">W SF1</span>
+</div>
+<span class="font-stats-mono text-stats-mono text-on-surface-variant text-lg">-</span>
+</div>
+<div class="w-full h-px bg-gradient-to-r from-transparent via-secondary-container/30 to-transparent"></div>
+<div class="flex justify-between items-center opacity-30">
+<div class="flex items-center gap-3">
+<div class="w-6 h-4 bg-surface-container-high rounded border border-outline-variant/30"></div>
+<span class="font-body-lg text-body-lg text-on-surface font-bold">W SF2</span>
+</div>
+<span class="font-stats-mono text-stats-mono text-on-surface-variant text-lg">-</span>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT SIDE (Octavos & Cuartos) -->
+<div class="flex gap-16 relative w-1/2 h-full py-16 flex-row-reverse">
+<!-- Round of 16 Right -->
+<div class="flex flex-col justify-between w-[220px] h-full relative z-10">
+<!-- Match 5 -->
+<div class="pitch-glass rounded-xl p-3 cursor-pointer hover:bg-surface-bright transition-all group relative">
+<div class="absolute -left-16 top-1/2 w-16 h-px bg-outline-variant z-0 group-hover:bg-primary transition-colors"></div>
+<div class="flex flex-col gap-2 relative z-10">
+<div class="flex justify-between items-center opacity-50 flex-row-reverse">
+<div class="flex items-center gap-2 flex-row-reverse">
+<div class="w-4 h-3 bg-surface-container-high rounded border border-outline-variant/30"></div>
+<span class="font-body-md text-body-md text-on-surface">1B</span>
+</div>
+<span class="font-stats-mono text-stats-mono text-on-surface-variant">-</span>
+</div>
+<div class="w-full h-px bg-outline-variant/20"></div>
+<div class="flex justify-between items-center opacity-50 flex-row-reverse">
+<div class="flex items-center gap-2 flex-row-reverse">
+<div class="w-4 h-3 bg-surface-container-high rounded border border-outline-variant/30"></div>
+<span class="font-body-md text-body-md text-on-surface">2A</span>
+</div>
+<span class="font-stats-mono text-stats-mono text-on-surface-variant">-</span>
+</div>
+</div>
+</div>
+<!-- Match 6 -->
+<div class="pitch-glass rounded-xl p-3 cursor-pointer hover:bg-surface-bright transition-all group relative">
+<div class="absolute -left-16 top-1/2 w-16 h-px bg-outline-variant z-0 group-hover:bg-primary transition-colors"></div>
+<div class="flex flex-col gap-2 relative z-10">
+<div class="flex justify-between items-center opacity-50 flex-row-reverse">
+<div class="flex items-center gap-2 flex-row-reverse">
+<div class="w-4 h-3 bg-surface-container-high rounded border border-outline-variant/30"></div>
+<span class="font-body-md text-body-md text-on-surface">1D</span>
+</div>
+<span class="font-stats-mono text-stats-mono text-on-surface-variant">-</span>
+</div>
+<div class="w-full h-px bg-outline-variant/20"></div>
+<div class="flex justify-between items-center opacity-50 flex-row-reverse">
+<div class="flex items-center gap-2 flex-row-reverse">
+<div class="w-4 h-3 bg-surface-container-high rounded border border-outline-variant/30"></div>
+<span class="font-body-md text-body-md text-on-surface">2C</span>
+</div>
+<span class="font-stats-mono text-stats-mono text-on-surface-variant">-</span>
+</div>
+</div>
+</div>
+<!-- Match 7 -->
+<div class="pitch-glass rounded-xl p-3 cursor-pointer hover:bg-surface-bright transition-all group relative">
+<div class="absolute -left-16 top-1/2 w-16 h-px bg-outline-variant z-0 group-hover:bg-primary transition-colors"></div>
+<div class="flex flex-col gap-2 relative z-10">
+<div class="flex justify-between items-center opacity-50 flex-row-reverse">
+<div class="flex items-center gap-2 flex-row-reverse">
+<div class="w-4 h-3 bg-surface-container-high rounded border border-outline-variant/30"></div>
+<span class="font-body-md text-body-md text-on-surface">1F</span>
+</div>
+<span class="font-stats-mono text-stats-mono text-on-surface-variant">-</span>
+</div>
+<div class="w-full h-px bg-outline-variant/20"></div>
+<div class="flex justify-between items-center opacity-50 flex-row-reverse">
+<div class="flex items-center gap-2 flex-row-reverse">
+<div class="w-4 h-3 bg-surface-container-high rounded border border-outline-variant/30"></div>
+<span class="font-body-md text-body-md text-on-surface">2E</span>
+</div>
+<span class="font-stats-mono text-stats-mono text-on-surface-variant">-</span>
+</div>
+</div>
+</div>
+<!-- Match 8 -->
+<div class="pitch-glass rounded-xl p-3 cursor-pointer hover:bg-surface-bright transition-all group relative">
+<div class="absolute -left-16 top-1/2 w-16 h-px bg-outline-variant z-0 group-hover:bg-primary transition-colors"></div>
+<div class="flex flex-col gap-2 relative z-10">
+<div class="flex justify-between items-center opacity-50 flex-row-reverse">
+<div class="flex items-center gap-2 flex-row-reverse">
+<div class="w-4 h-3 bg-surface-container-high rounded border border-outline-variant/30"></div>
+<span class="font-body-md text-body-md text-on-surface">1H</span>
+</div>
+<span class="font-stats-mono text-stats-mono text-on-surface-variant">-</span>
+</div>
+<div class="w-full h-px bg-outline-variant/20"></div>
+<div class="flex justify-between items-center opacity-50 flex-row-reverse">
+<div class="flex items-center gap-2 flex-row-reverse">
+<div class="w-4 h-3 bg-surface-container-high rounded border border-outline-variant/30"></div>
+<span class="font-body-md text-body-md text-on-surface">2G</span>
+</div>
+<span class="font-stats-mono text-stats-mono text-on-surface-variant">-</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quarter Finals Right -->
+<div class="flex flex-col justify-around w-[220px] h-full relative z-10 py-16">
+<!-- Connecting vertical lines -->
+<div class="absolute -right-16 top-[12.5%] h-[25%] w-px bg-outline-variant z-0"></div>
+<div class="absolute -right-16 bottom-[12.5%] h-[25%] w-px bg-outline-variant z-0"></div>
+<!-- QF 3 -->
+<div class="pitch-glass rounded-xl p-3 cursor-pointer hover:bg-surface-bright transition-all group relative border-dashed border-outline-variant/50">
+<div class="absolute -right-16 top-1/2 w-16 h-px bg-outline-variant z-0"></div>
+<div class="absolute -left-16 top-1/2 w-16 h-px bg-outline-variant z-0"></div>
+<div class="flex flex-col gap-2 relative z-10 items-center justify-center h-12">
+<span class="font-label-bold text-label-bold text-on-surface-variant opacity-50">TBD</span>
+</div>
+</div>
+<!-- QF 4 -->
+<div class="pitch-glass rounded-xl p-3 cursor-pointer hover:bg-surface-bright transition-all group relative border-dashed border-outline-variant/50">
+<div class="absolute -right-16 top-1/2 w-16 h-px bg-outline-variant z-0"></div>
+<div class="absolute -left-16 top-1/2 w-16 h-px bg-outline-variant z-0"></div>
+<div class="flex flex-col gap-2 relative z-10 items-center justify-center h-12">
+<span class="font-label-bold text-label-bold text-on-surface-variant opacity-50">TBD</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe z-50 rounded-t-xl bg-surface-container/80 dark:bg-surface-container/80 backdrop-blur-lg">
+<!-- Matches (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:bg-on-surface/5 active:scale-90 transition-all duration-200 p-2 rounded-xl" href="#">
+<span class="material-symbols-outlined mb-1">calendar_today</span>
+<span class="font-label-bold text-label-bold text-[10px]">Matches</span>
+</a>
+<!-- Brackets (Active) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary-container text-on-secondary-container dark:text-on-secondary-container rounded-full px-5 py-1 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">account_tree</span>
+<span class="font-label-bold text-label-bold text-[10px]">Brackets</span>
+</a>
+<!-- Simulator (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:bg-on-surface/5 active:scale-90 transition-all duration-200 p-2 rounded-xl" href="#">
+<span class="material-symbols-outlined mb-1">analytics</span>
+<span class="font-label-bold text-label-bold text-[10px]">Simulator</span>
+</a>
+</nav>
+<script>
+        // Simple script to auto-scroll to center on mobile load
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('bracketContainer');
+            if(window.innerWidth < 1200) {
+                // Scroll roughly to middle
+                container.scrollLeft = (container.scrollWidth - container.clientWidth) / 2;
+            }
+        });
+    </script>
+</body></html>

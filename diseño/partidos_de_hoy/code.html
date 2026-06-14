@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Partidos de Hoy - World Cup 2024</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#3a3000",
+                        "tertiary-fixed": "#ffdad8",
+                        "primary-container": "#004d2c",
+                        "on-tertiary-container": "#ff8f8d",
+                        "surface-container-highest": "#323536",
+                        "on-primary": "#00391f",
+                        "on-secondary-container": "#725f00",
+                        "inverse-surface": "#e1e3e4",
+                        "error": "#ffb4ab",
+                        "primary-fixed-dim": "#92d5a9",
+                        "secondary": "#fff9ef",
+                        "secondary-fixed-dim": "#e9c400",
+                        "background": "#111415",
+                        "on-background": "#e1e3e4",
+                        "tertiary-fixed-dim": "#ffb3b1",
+                        "on-primary-fixed-variant": "#085230",
+                        "tertiary-container": "#8a001a",
+                        "on-error": "#690005",
+                        "tertiary": "#ffb3b1",
+                        "on-tertiary-fixed-variant": "#92001c",
+                        "on-secondary-fixed": "#221b00",
+                        "on-surface": "#e1e3e4",
+                        "surface": "#111415",
+                        "outline-variant": "#404942",
+                        "secondary-container": "#ffdb3c",
+                        "primary": "#92d5a9",
+                        "inverse-on-surface": "#2e3132",
+                        "on-tertiary": "#680011",
+                        "on-secondary-fixed-variant": "#544600",
+                        "primary-fixed": "#aef2c4",
+                        "surface-dim": "#111415",
+                        "surface-tint": "#92d5a9",
+                        "surface-variant": "#323536",
+                        "inverse-primary": "#296a46",
+                        "on-primary-container": "#7bbd93",
+                        "surface-container-low": "#191c1d",
+                        "on-error-container": "#ffdad6",
+                        "surface-bright": "#373a3b",
+                        "on-tertiary-fixed": "#410007",
+                        "surface-container-lowest": "#0c0f10",
+                        "secondary-fixed": "#ffe16d",
+                        "surface-container": "#1d2021",
+                        "on-primary-fixed": "#002110",
+                        "on-surface-variant": "#bfc9bf",
+                        "outline": "#8a938a",
+                        "surface-container-high": "#282a2b",
+                        "error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "40px",
+                        "gutter": "12px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "container-margin": "16px",
+                        "unit": "4px",
+                        "lg": "24px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Montserrat"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "label-bold": ["Plus Jakarta Sans"],
+                        "headline-md": ["Montserrat"],
+                        "headline-xl": ["Montserrat"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Montserrat"],
+                        "stats-mono": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-bold": ["14px", { "lineHeight": "20px", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "900" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "34px", "fontWeight": "800" }],
+                        "stats-mono": ["14px", { "lineHeight": "16px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&amp;family=Plus+Jakarta+Sans:wght@400;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-pitch-pattern {
+            background-image: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.03) 0%, transparent 60%);
+            background-size: 100px 100px;
+        }
+        .glass-panel {
+            background: rgba(29, 32, 33, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .pulse-live {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(224, 30, 55, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(224, 30, 55, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(224, 30, 55, 0); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen pb-24 md:pb-0 bg-pitch-pattern bg-fixed">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-background/80 dark:bg-background/80 backdrop-blur-md border-b border-outline-variant/15 flex items-center justify-between px-container-margin h-16 w-full max-w-7xl mx-auto">
+<button aria-label="Menu" class="text-on-surface-variant hover:bg-white/5 transition-colors p-2 rounded-full active:scale-95 flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">sports_soccer</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-extrabold tracking-tighter text-primary">WORLD CUP 2024</h1>
+<button aria-label="User profile" class="text-on-surface-variant hover:bg-white/5 transition-colors p-2 rounded-full active:scale-95 flex items-center justify-center overflow-hidden w-8 h-8 bg-surface-container">
+<img alt="User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuIR_SYkWvs0CZxJN7MUJIH6eA7TuUlCdK7ls0DGE4KPtg22qo53uqc2CLrKHUXKwx8g3hEzPWuRCVfx5ZSpaaGJCQ6I9eClDT-1mr2z3gy3mkStdFteUv9k4bkvlNiE_SV-9tYxMQ0c4YEzjq0wM1EmCC3CLKEOMNhBzMn5cjAuo9Ge-8vw9BjESJIiHhAz3gySwjdcZjnFY9znrm9WHOhF8HIiBCx-ufpvToeTrWMw50TP_AKS4XNjJ0qrgiFSS3BRVEUf7jekJI"/>
+</button>
+</header>
+<!-- Main Content -->
+<main class="pt-24 px-container-margin max-w-7xl mx-auto">
+<!-- Dynamic Header -->
+<div class="mb-lg flex flex-col md:flex-row md:items-end justify-between gap-sm">
+<div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary tracking-tight">PARTIDOS DE HOY</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-unit capitalize" id="current-date"></p>
+</div>
+<div class="glass-panel px-md py-sm rounded-lg inline-flex items-center gap-2 self-start md:self-end">
+<span class="material-symbols-outlined text-secondary-container text-sm">schedule</span>
+<span class="font-stats-mono text-stats-mono text-secondary-container" id="current-time"></span>
+</div>
+</div>
+<!-- Match List -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+<!-- Live Match Card -->
+<article class="glass-panel rounded-xl overflow-hidden relative group hover:-translate-y-1 transition-transform duration-300">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-error to-[#ff5c5c]"></div>
+<div class="p-md flex flex-col h-full">
+<div class="flex justify-between items-center mb-md">
+<span class="inline-flex items-center gap-1 bg-error/20 text-error px-2 py-1 rounded-full font-label-bold text-[10px] uppercase tracking-wider">
+<span class="w-2 h-2 rounded-full bg-error pulse-live block"></span>
+                            EN VIVO - 65'
+                        </span>
+<span class="font-stats-mono text-[12px] text-on-surface-variant">Grupo A</span>
+</div>
+<div class="flex items-center justify-between flex-grow">
+<div class="flex flex-col items-center gap-sm w-1/3">
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-surface-variant bg-surface">
+<img alt="Argentina Flag" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIVWTZTpmUXR2Tes_QKvZzm1uqsnA6Bsh0Mtqbss5S3RAHFHHg3eQTZeXNdFCYkc3ht1SaqTiVY5_C2NVFkWOFemhTbkfyhTfSH6dHbJYBsoS70yck3FKbeIpuVinL_6FNLCUdUpwOoHSn670WHKc4JhkHW5iwYe2CqrPhTDKJtr2KsycwAn0YhPYT22GW0aeGhSU9dFBEympDmQYSwUFByroOqwLmUv9Xfa6Dx6rHtnbAGZdz_dc7k4GhC_lalx_kbqRUkDoZ5Y-k"/>
+</div>
+<span class="font-label-bold text-label-bold text-center">Argentina</span>
+</div>
+<div class="flex flex-col items-center justify-center w-1/3">
+<div class="bg-surface-container-high px-4 py-2 rounded-lg border border-outline-variant/30 flex items-center gap-3">
+<span class="font-headline-md text-headline-md text-secondary-container">2</span>
+<span class="font-body-md text-on-surface-variant">-</span>
+<span class="font-headline-md text-headline-md text-on-surface">1</span>
+</div>
+</div>
+<div class="flex flex-col items-center gap-sm w-1/3">
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-surface-variant bg-surface">
+<img alt="Brazil Flag" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAusXKAAhcueOaGKrnI-_knb_O03573MuVTM16u5EvgJBEADJR9MtUURj-4RMaIGVT4jA3HU0VVwQBm99ZluKX-unPUVYagaw-zhs4Bkr2Twy3MS5VdzvkJv7eAzdetyuX01HlAMFDHQPV-XXxqC4uU2G9-6j26vthFMOEJjq-2Eor5iClvwSzLptQ_J6_edwwWq4ke4T-oFqdqV9Gw1TzOkjLxbiuW-dcIKiNm7fposTQqAo3YReCG-yjO0EA5ise1hngXipEMMxCf"/>
+</div>
+<span class="font-label-bold text-label-bold text-center">Brazil</span>
+</div>
+</div>
+<div class="mt-md pt-sm border-t border-outline-variant/10 flex items-center justify-between text-on-surface-variant">
+<div class="flex items-center gap-1 text-[12px]">
+<span class="material-symbols-outlined text-[16px]">stadium</span>
+<span>Estadio Lusail</span>
+</div>
+<button class="text-primary hover:text-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Upcoming Match Card -->
+<article class="glass-panel rounded-xl overflow-hidden relative group hover:-translate-y-1 transition-transform duration-300">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-secondary-container to-secondary-fixed"></div>
+<div class="p-md flex flex-col h-full">
+<div class="flex justify-between items-center mb-md">
+<span class="inline-flex items-center gap-1 bg-surface-container-high text-on-surface-variant px-2 py-1 rounded-full font-label-bold text-[10px] uppercase tracking-wider border border-outline-variant/30">
+                            POR EMPEZAR
+                        </span>
+<span class="font-stats-mono text-[12px] text-on-surface-variant">Grupo B</span>
+</div>
+<div class="flex items-center justify-between flex-grow">
+<div class="flex flex-col items-center gap-sm w-1/3">
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-surface-variant bg-surface">
+<img alt="Spain Flag" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqp_jxcBciIZkKEVEqNFEPHk6GbxgIlsct8TSpSMBjIsWw0pB4MmQq9gMu4Qw_R8fi5B0E4sZOT6A7Zdw3dm2qGP80re4pUxqjwKw6hvsvpBEE_cmThjG-O-6SXHho6uPvYJRGZa-8ZPwHgrISKd61cLvTLLjtoCiOG_OH2Fwl5KFzZZ3H-eDt_BAZcGff9ryzHEFcwJiaDZhwyZLH7BEPtQTCypjLaUMAJdOMnN8VAq6aRqrhe9jeLXsP1oiearLS6Ev5oK_oH5Vm"/>
+</div>
+<span class="font-label-bold text-label-bold text-center">Spain</span>
+</div>
+<div class="flex flex-col items-center justify-center w-1/3">
+<div class="font-stats-mono text-headline-md text-on-surface">
+                                16:00
+                            </div>
+</div>
+<div class="flex flex-col items-center gap-sm w-1/3">
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-surface-variant bg-surface">
+<img alt="Germany Flag" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-ZSYCdaHX2hViJ9SpOjwZMMZ2niwehZAGhk4N9JTDYnXUFOskz9_eYVYOTmq1vVp25Tk9XydPcOW7t3Pcx6sUsj1Se8X0myITmWEO5a97MP8bfjccEvq6V7vw_mDLG6cDFDihWat3F9OxH-ATImAhKb9VDsVEy0WxgJQldIduRQEdeHS9tPEyoO1zrcXELak9DnnaXiQ5CZXTFD-WdTUYyQ1spN_6m61E45LpFPsZooYd0pAFxPHz8w4qJEVVyR6ZNYKTsAUMdgLi"/>
+</div>
+<span class="font-label-bold text-label-bold text-center">Germany</span>
+</div>
+</div>
+<div class="mt-md pt-sm border-t border-outline-variant/10 flex items-center justify-between text-on-surface-variant">
+<div class="flex items-center gap-1 text-[12px]">
+<span class="material-symbols-outlined text-[16px]">stadium</span>
+<span>Al Bayt Stadium</span>
+</div>
+<button class="text-primary hover:text-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-[20px]">notifications_none</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Finished Match Card -->
+<article class="glass-panel rounded-xl overflow-hidden relative group opacity-70 hover:opacity-100 transition-opacity duration-300">
+<div class="absolute top-0 left-0 w-full h-1 bg-surface-container-highest"></div>
+<div class="p-md flex flex-col h-full">
+<div class="flex justify-between items-center mb-md">
+<span class="inline-flex items-center gap-1 bg-surface-container-high text-on-surface-variant px-2 py-1 rounded-full font-label-bold text-[10px] uppercase tracking-wider border border-outline-variant/30">
+                            FINALIZADO
+                        </span>
+<span class="font-stats-mono text-[12px] text-on-surface-variant">Grupo C</span>
+</div>
+<div class="flex items-center justify-between flex-grow">
+<div class="flex flex-col items-center gap-sm w-1/3">
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-surface-variant bg-surface">
+<img alt="France Flag" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3oHqkursHTtZkmg5tNXbvEAXqQwE3ftdR_GhN3AGAjAXVVJ3zwDdozwjbvDzK-E6CsOlobyyZJZxko3BbOCz6WGGIWExcWO-2WwaIdx09muAnqLYSHMkqhmnvDjwLt0liZJefv32-89bDGN6aTZIOaycz5Quh0JhITCTmgShBJO1Ls5beU0c4Q4yoF_vZOD_Z-DxuFowd_PBC62olOuaQWcQ9roYineIus1lARo6DJRcYQP3_b394iQlO-W3IjULn8K7J-bO0A1Tn"/>
+</div>
+<span class="font-label-bold text-label-bold text-center text-on-surface-variant">France</span>
+</div>
+<div class="flex flex-col items-center justify-center w-1/3">
+<div class="bg-surface-container-high px-4 py-2 rounded-lg border border-outline-variant/30 flex items-center gap-3">
+<span class="font-headline-md text-headline-md text-on-surface-variant">0</span>
+<span class="font-body-md text-on-surface-variant">-</span>
+<span class="font-headline-md text-headline-md text-on-surface-variant">0</span>
+</div>
+</div>
+<div class="flex flex-col items-center gap-sm w-1/3">
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-surface-variant bg-surface">
+<img alt="Italy Flag" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9mp2OHDESlWNRJwg91hlxgXi19ayfftydhpkPnJ9I05oiT7ugP0C1eOu_26VtT34EqkBuq1bbQaGHAQzw_BbvpN9d2U6WqKdeK7X2pFHKKWQdPe45BB45T9HUthKb3wuvraEg9SYhmBB0ivjP15CSfXUTLijeIVwQWaYTsci2sEFnVW86QXovOcFBWLcV88LE-kP9Q7Yz5JTtxXgIXgTg7BPoa8cFoCoxSDd5IuPUZOr2pZJWkfo6xbNZSjcMpfZ3A3FT4ZXOOQrz"/>
+</div>
+<span class="font-label-bold text-label-bold text-center text-on-surface-variant">Italy</span>
+</div>
+</div>
+<div class="mt-md pt-sm border-t border-outline-variant/10 flex items-center justify-between text-on-surface-variant">
+<div class="flex items-center gap-1 text-[12px]">
+<span class="material-symbols-outlined text-[16px]">stadium</span>
+<span>Education City</span>
+</div>
+<button class="text-primary hover:text-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface-container/80 dark:bg-surface-container/80 backdrop-blur-lg border-t border-outline-variant/10 shadow-lg fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe md:hidden">
+<button class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary-container text-on-secondary-container dark:text-on-secondary-container rounded-full px-5 py-1 hover:bg-on-surface/5 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+<span class="font-label-bold text-[10px] mt-1">Matches</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:bg-on-surface/5 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-label-bold text-[10px] mt-1">Brackets</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant opacity-70 hover:bg-on-surface/5 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-bold text-[10px] mt-1">Simulator</span>
+</button>
+</nav>
+<script>
+        function updateDateTime() {
+            const now = new Date();
+            
+            // Format Date (e.g., "Jueves, 24 de Octubre")
+            const optionsDate = { weekday: 'long', month: 'long', day: 'numeric' };
+            document.getElementById('current-date').textContent = now.toLocaleDateString('es-ES', optionsDate);
+            
+            // Format Time (e.g., "14:30")
+            const optionsTime = { hour: '2-digit', minute: '2-digit', hour12: false };
+            document.getElementById('current-time').textContent = now.toLocaleTimeString('es-ES', optionsTime);
+        }
+
+        updateDateTime();
+        setInterval(updateDateTime, 60000); // Update every minute
+    </script>
+</body></html>
