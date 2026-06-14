@@ -16,14 +16,15 @@
     "allure:open": "allure-commandline open allure-report"
   },
   "dependencies": {
+    "dotenv": "^17.4.2",
     "next": "^15.0.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "dotenv": "^17.4.2"
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.60.0",
     "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^25.9.3",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "allure-commandline": "^2.42.1",
