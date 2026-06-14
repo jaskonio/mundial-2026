@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Página de simulador', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/#simulator');
+    await page.goto('/simulator');
   });
 
   test('debería mostrar el título "Simulator"', async ({ page }) => {

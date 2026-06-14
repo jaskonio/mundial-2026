@@ -1,11 +1,10 @@
-import { Router, Request, Response } from 'express';
-import { fetchStandings } from '../services/football-data.js';
-import { getFlagUrl } from '../utils/team-mapping.js';
+import { NextResponse } from 'next/server';
+import { fetchStandings } from '@/lib/football-data';
+import { getFlagUrl } from '@/lib/team-mapping';
 
-export const standingsRouter = Router();
+export const revalidate = 60;
 
-// GET /api/standings - Get group standings
-standingsRouter.get('/', async (_req: Request, res: Response) => {
+export async function GET() {
   try {
     const data = await fetchStandings();
 
@@ -29,10 +28,10 @@ standingsRouter.get('/', async (_req: Request, res: Response) => {
         })),
       }));
 
-    res.json({ standings });
+    return NextResponse.json({ standings });
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Unknown error';
     console.error('[/api/standings] Error:', message);
-    res.status(500).json({ error: message });
+    return NextResponse.json({ error: message }, { status: 500 });
   }
-});
+}

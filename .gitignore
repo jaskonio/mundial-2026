@@ -3,6 +3,7 @@ node_modules/
 
 # Build outputs
 dist/
+.next/
 
 # Test results
 test-results/
@@ -28,3 +29,5 @@ npm-debug.log*
 
 # Agent Teams Lite
 .atl/
+
+.vercel

@@ -4,11 +4,9 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "dev:all": "start /b tsx server/index.ts & vite",
-    "server": "tsx server/index.ts",
-    "build": "tsc && vite build",
-    "preview": "vite preview",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
     "test": "vitest",
     "typecheck": "tsc --noEmit",
     "e2e": "playwright test",
@@ -17,22 +15,21 @@
     "allure:generate": "allure-commandline generate allure-results --clean -o allure-report",
     "allure:open": "allure-commandline open allure-report"
   },
+  "dependencies": {
+    "next": "^15.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "dotenv": "^17.4.2"
+  },
   "devDependencies": {
     "@playwright/test": "^1.60.0",
-    "@tailwindcss/vite": "^4.0.0",
-    "@types/cors": "^2.8.19",
-    "@types/express": "^5.0.6",
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
     "allure-commandline": "^2.42.1",
     "allure-playwright": "^3.10.0",
     "tailwindcss": "^4.0.0",
-    "tsx": "^4.22.4",
     "typescript": "^5.7.0",
-    "vite": "^6.0.0",
     "vitest": "^2.1.0"
-  },
-  "dependencies": {
-    "cors": "^2.8.6",
-    "dotenv": "^17.4.2",
-    "express": "^5.2.1"
   }
 }

@@ -5,29 +5,7 @@ const BASE_URL = 'https://api.football-data.org/v4';
 const API_KEY = process.env.FOOTBALL_DATA_API_KEY;
 const COMPETITION = 'WC';
 
-// Simple in-memory cache to respect rate limits (10 req/min on free tier)
-interface CacheEntry<T> {
-  data: T;
-  timestamp: number;
-}
-
-const cache = new Map<string, CacheEntry<unknown>>();
-const CACHE_TTL = 60_000; // 60 seconds
-
-function getCached<T>(key: string): T | null {
-  const entry = cache.get(key) as CacheEntry<T> | undefined;
-  if (entry && Date.now() - entry.timestamp < CACHE_TTL) {
-    return entry.data;
-  }
-  cache.delete(key);
-  return null;
-}
-
-function setCache<T>(key: string, data: T): void {
-  cache.set(key, { data, timestamp: Date.now() });
-}
-
-async function apiRequest<T>(endpoint: string, params?: Record<string, string>): Promise<T> {
+async function apiRequest<T>(endpoint: string, params?: Record<string, string>, retries = 3): Promise<T> {
   if (!API_KEY || API_KEY === 'your_api_key_here') {
     throw new Error('FOOTBALL_DATA_API_KEY is not set. Get a free key at https://www.football-data.org/client/register');
   }
@@ -41,22 +19,22 @@ async function apiRequest<T>(endpoint: string, params?: Record<string, string>):
     });
   }
 
-  const cacheKey = url.toString();
-  const cached = getCached<T>(cacheKey);
-  if (cached) return cached;
-
   const response = await fetch(url.toString(), {
     headers: { 'X-Auth-Token': API_KEY },
+    next: { revalidate: 60 },
   });
 
   if (!response.ok) {
     const errorText = await response.text();
+    if (response.status === 429 && retries > 0) {
+      const delay = Math.pow(2, 3 - retries) * 1000;
+      await new Promise((resolve) => setTimeout(resolve, delay));
+      return apiRequest<T>(endpoint, params, retries - 1);
+    }
     throw new Error(`Football Data API error (${response.status}): ${errorText}`);
   }
 
-  const data = await response.json() as T;
-  setCache(cacheKey, data);
-  return data;
+  return response.json() as T;
 }
 
 // Types for football-data.org API responses
@@ -138,4 +116,41 @@ export async function fetchTodayMatches(): Promise<FootballMatchesResponse> {
   const today = new Date();
   const dateStr = today.toISOString().split('T')[0]!;
   return fetchMatches({ dateFrom: dateStr, dateTo: dateStr });
+}
+
+// DTO types used across the app
+export interface MatchDTO {
+  id: string;
+  homeTeam: string;
+  awayTeam: string;
+  homeFlag: string;
+  awayFlag: string;
+  homeScore?: number;
+  awayScore?: number;
+  status: 'live' | 'upcoming' | 'finished';
+  minute?: number;
+  group?: string;
+  stadium: string;
+  kickoff: string; // ISO date string
+  stage?: string;
+}
+
+export interface StandingTeamDTO {
+  position: number;
+  team: string;
+  flag: string;
+  crest?: string;
+  played: number;
+  won: number;
+  draw: number;
+  lost: number;
+  goalsFor: number;
+  goalsAgainst: number;
+  goalDifference: number;
+  points: number;
+}
+
+export interface StandingGroupDTO {
+  group: string;
+  table: StandingTeamDTO[];
 }

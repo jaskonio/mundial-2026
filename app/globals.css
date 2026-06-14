@@ -49,14 +49,14 @@
   --color-surface-container-high: #282a2b;
   --color-error-container: #93000a;
 
-  --font-headline-xl: "Montserrat", sans-serif;
-  --font-headline-lg: "Montserrat", sans-serif;
-  --font-headline-lg-mobile: "Montserrat", sans-serif;
-  --font-headline-md: "Montserrat", sans-serif;
-  --font-body-lg: "Plus Jakarta Sans", sans-serif;
-  --font-body-md: "Plus Jakarta Sans", sans-serif;
-  --font-label-bold: "Plus Jakarta Sans", sans-serif;
-  --font-stats-mono: "JetBrains Mono", monospace;
+  --font-headline-xl: var(--font-montserrat), sans-serif;
+  --font-headline-lg: var(--font-montserrat), sans-serif;
+  --font-headline-lg-mobile: var(--font-montserrat), sans-serif;
+  --font-headline-md: var(--font-montserrat), sans-serif;
+  --font-body-lg: var(--font-plus-jakarta-sans), sans-serif;
+  --font-body-md: var(--font-plus-jakarta-sans), sans-serif;
+  --font-label-bold: var(--font-plus-jakarta-sans), sans-serif;
+  --font-stats-mono: var(--font-jetbrains-mono), monospace;
 }
 
 body {

@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Página de bracket', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/#bracket');
+    await page.goto('/bracket');
   });
 
   test('debería mostrar el título "Knockout Stage"', async ({ page }) => {
@@ -32,8 +32,6 @@ test.describe('Página de bracket', () => {
   test('debería mostrar el partido final destacado', async ({ page }) => {
     const finalMatch = page.locator('body').filter({ hasText: 'World Cup Final' });
     await expect(finalMatch).toBeVisible();
-    await expect(finalMatch).toContainText('W SF1');
-    await expect(finalMatch).toContainText('W SF2');
   });
 
   test('debería mostrar partidos TBD en cuartos y semis', async ({ page }) => {

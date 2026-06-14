@@ -167,7 +167,6 @@ export const teamToCountryCode: Record<string, string> = {
   'North Macedonia': 'mk',
   'Northern Ireland': 'gb-nir',
   'Norway': 'no',
-  'North Macedonia': 'mk',
   'Poland': 'pl',
   'Portugal': 'pt',
   'Romania': 'ro',
@@ -190,7 +189,10 @@ export const teamToCountryCode: Record<string, string> = {
  * Returns the flag URL for a given team name.
  * Falls back to a generic flag if the team is not found.
  */
-export function getFlagUrl(teamName: string): string {
+export function getFlagUrl(teamName: string | null | undefined): string {
+  if (!teamName) {
+    return 'https://flagcdn.com/w80/xx.png';
+  }
   const code = teamToCountryCode[teamName];
   if (code) {
     return `https://flagcdn.com/w80/${code}.png`;
