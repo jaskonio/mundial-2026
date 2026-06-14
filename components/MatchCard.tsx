@@ -1,4 +1,5 @@
 import type { MatchDTO } from '@/lib/football-data';
+import MatchTime from '@/components/MatchTime';
 
 interface MatchCardProps {
   match: MatchDTO;
@@ -38,9 +39,7 @@ export default function MatchCard({ match }: MatchCardProps) {
         POR EMPEZAR
       </span>
     );
-    const kickoffDate = new Date(match.kickoff);
-    const time = kickoffDate.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', hour12: false });
-    scoreSection = <div className="text-2xl font-medium text-on-surface">{time}</div>;
+    scoreSection = <MatchTime kickoff={match.kickoff} />;
   } else {
     topBarClass = 'bg-surface-container-highest';
     cardOpacity = 'opacity-70 hover:opacity-100 transition-opacity duration-300';

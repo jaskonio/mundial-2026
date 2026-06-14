@@ -2,6 +2,7 @@ import { fetchTodayMatches, type FootballMatch } from '@/lib/football-data';
 import { getFlagUrl } from '@/lib/team-mapping';
 import MatchCard from '@/components/MatchCard';
 import BottomNav from '@/components/BottomNav';
+import CurrentDateTime from '@/components/CurrentDateTime';
 import type { MatchDTO } from '@/lib/football-data';
 
 function mapStatus(apiStatus: string): 'live' | 'upcoming' | 'finished' {
@@ -56,10 +57,6 @@ export default async function MatchesPage() {
     error = e instanceof Error ? e.message : 'Error desconocido';
   }
 
-  const now = new Date();
-  const dateStr = now.toLocaleDateString('es-ES', { weekday: 'long', month: 'long', day: 'numeric' });
-  const timeStr = now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', hour12: false });
-
   return (
     <div className="bg-background text-on-background font-body-md antialiased min-h-screen pb-24 md:pb-0 bg-pitch-pattern bg-fixed">
       <header className="fixed top-0 w-full z-50 bg-background/80 dark:bg-background/80 backdrop-blur-md border-b border-outline-variant/15 flex items-center justify-between px-4 h-16 w-full max-w-7xl mx-auto">
@@ -76,11 +73,7 @@ export default async function MatchesPage() {
         <div className="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-2">
           <div>
             <h2 className="text-3xl md:text-4xl font-extrabold text-primary tracking-tight">PARTIDOS DE HOY</h2>
-            <p id="current-date" className="text-base text-on-surface-variant mt-1 capitalize">{dateStr}</p>
-          </div>
-          <div className="glass-panel px-4 py-2 rounded-lg inline-flex items-center gap-2 self-start md:self-end">
-            <span className="material-symbols-outlined text-secondary-container text-sm">schedule</span>
-            <span id="current-time" className="text-sm font-medium text-secondary-container">{timeStr}</span>
+            <CurrentDateTime />
           </div>
         </div>
 
